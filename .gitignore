@@ -1,0 +1,8 @@
+# Miscellaneous
+.DS_Store
+
+# Editor
+.vscode
+
+# Chore
+node_modules
