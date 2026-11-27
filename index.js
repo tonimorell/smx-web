@@ -10,9 +10,9 @@ app.listen(PORT, () => console.log(`Server ready on localhost:${PORT}`));
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
 
-app.get('/', (req, res) => {
-  res.send('This is the home page. ' + 'Visit: localhost:3000/convert/?euros=100');
-});
+// app.get('/', (req, res) => {
+//   res.send('This is the home page. ' + 'Visit: localhost:3000/convert/?euros=100');
+// });
 
 // Query params
 app.get('/greeting', (req, res) => {
@@ -56,6 +56,12 @@ app.get('/convert/', (req, res) => {
     <p>${euros} EUR = ${dollars} USD</p>
   `);
 });
+
+// Serve all /public files under '/'
+app.use(express.static('public'));
+
+// Serve all /public files under '/hello'
+app.use('/hello', express.static('public'));
 
 app.use((req, res) => {
   res.status(404).send('Page not found');
