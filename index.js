@@ -1,6 +1,11 @@
 import express from 'express';
+// import cors from 'cors';
+import { v4 as uuidv4 } from 'uuid';
+
+import { products } from './database.js';
 
 const app = express();
+// app.use(cors());
 
 const PORT = 3000;
 
@@ -20,11 +25,11 @@ app.get('/greeting', (req, res) => {
   res.send(`Hello, ${name}`);
 });
 
-// Request params
-app.get('/products/:id', (req, res) => {
-  const id = req.params.id;
-  res.send(`You are viewing product ${id}`);
-});
+// // Request params
+// app.get('/products/:id', (req, res) => {
+//   const id = req.params.id;
+//   res.send(`You are viewing product ${id}`);
+// });
 
 // Request body
 app.post('/welcome/', (req, res) => {
@@ -62,6 +67,45 @@ app.use(express.static('public'));
 
 // Serve all /public files under '/hello'
 app.use('/hello', express.static('public'));
+
+// API CRUD
+// GET /products -> Send all products
+app.get('/products', (req, res) => {
+  res.json(products);
+});
+
+// POST /products -> Create a new product
+app.post('/products', (req, res) => {
+  const { title, price } = req.body;
+  const newProduct = {
+    id: uuidv4(),
+    title,
+    price,
+  };
+  products.push(newProduct);
+  res.status(201).json(newProduct);
+});
+
+// GET /products/:id -> Get a product by ID
+app.get('/products/:id', (req, res) => {
+  const found = products.find((prouduct) => prouduct.id === req.params.id);
+  if (found) {
+    res.json(found);
+  } else {
+    res.status(404).send(`Product with id ${req.params.id} not found`);
+  }
+});
+
+// DELETE /product/:id -> Delete a product by ID
+app.delete('/products/:id', (req, res) => {
+  const index = products.findIndex((p) => p.id === req.params.id);
+  if (index === -1) {
+    res.status(404).send(`Product with id ${req.params.id} not found`);
+  } else {
+    products.splice(index, 1);
+    res.send(`Product with id ${req.params.id} deleted`);
+  }
+});
 
 app.use((req, res) => {
   res.status(404).send('Page not found');
