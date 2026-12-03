@@ -7,12 +7,15 @@ const PORT = 3000;
 app.get('/', (req, res) => {
   res.send('This is the home page');
 });
+
 app.get('/greeting', (req, res) => {
   res.send('Hello from /greeting');
 });
+
 app.post('/greeting', (req, res) => {
   res.send('POST /greeting received');
 });
+
 // Enviamos HTML en la respuesta
 app.get('/portada', (req, res) => {
   res.send('<h1>Hello</h1><p>My first web with Express</p>');

@@ -1,5 +1,11 @@
+# Misc
+.vscode
+.DS_Store
+
+# Node files
 node_modules
 npm-debug.log
-.DS_Store
+
+# Git files
 .git
 .gitignore
