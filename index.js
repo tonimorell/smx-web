@@ -1,6 +1,6 @@
-import express from "express";
+import express from 'express';
 
-const app = express()
+const app = express();
 
 const PORT = 3000;
 
@@ -15,8 +15,8 @@ app.post('/greeting', (req, res) => {
 });
 // Enviamos HTML en la respuesta
 app.get('/portada', (req, res) => {
-  res.send('<h1>Hello</h1><p>My first web with Express</p>')
-})
+  res.send('<h1>Hello</h1><p>My first web with Express</p>');
+});
 
 // Enviamos JSON en la respuesta
 app.get('/api/product', (req, res) => {
