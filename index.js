@@ -88,9 +88,9 @@ app.post('/products', (req, res) => {
 
 // GET /products/:id -> Get a product by ID
 app.get('/products/:id', (req, res) => {
-  const found = products.find((prouduct) => prouduct.id === req.params.id);
+  const found = products.find((product) => product.id === req.params.id);
   if (found) {
-    res.json(found);
+    res.status(201).json(found);
   } else {
     res.status(404).send(`Product with id ${req.params.id} not found`);
   }
